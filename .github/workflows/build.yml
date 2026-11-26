@@ -1,0 +1,26 @@
+
+name: Docker Build CI
+
+# Trigger workflow on every push
+on:
+  push:
+    branches:
+      - main
+
+  # Also run for pull requests
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  docker-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout repository
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Step 2: Build Docker image
+      - name: Build Docker image
+        run: docker build -t flask-devops-app .
